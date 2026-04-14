@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -82,7 +83,15 @@ class HomeFragment : Fragment() {
                 }
             } else {
                 items(state.tasks) { taskWithGroup ->
-                    TaskItem(taskWithGroup.task.name, taskWithGroup.group.name, taskWithGroup.task.progress)
+                    TaskItem(
+                        title = taskWithGroup.task.name,
+                        group = taskWithGroup.group.name,
+                        progress = taskWithGroup.task.progress,
+                        onClick = {
+                            val bundle = Bundle().apply { putInt("taskId", taskWithGroup.task.id.toInt()) }
+                            // androidx.navigation.fragment.findNavController().navigate(com.example.taskmanagement.R.id.taskDetailFragment, bundle)
+                        }
+                    )
                 }
             }
         }
@@ -130,9 +139,9 @@ class HomeFragment : Fragment() {
     }
 
     @Composable
-    fun TaskItem(title: String, group: String, progress: Int) {
+    fun TaskItem(title: String, group: String, progress: Int, onClick: () -> Unit) {
         Surface(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().clickable { onClick() },
             color = Surface,
             shape = RoundedCornerShape(16.dp)
         ) {

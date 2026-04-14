@@ -3,7 +3,18 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/homeFragment">
+    app:startDestination="@id/introFragment">
+
+    <fragment
+        android:id="@+id/introFragment"
+        android:name="com.example.taskmanagement.ui.intro.IntroFragment"
+        android:label="Intro">
+        <action
+            android:id="@+id/action_intro_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/introFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 
     <fragment
         android:id="@+id/homeFragment"
@@ -25,4 +36,18 @@
         android:id="@+id/profileFragment"
         android:name="com.example.taskmanagement.ui.profile.ProfileFragment"
         android:label="Profile" />
+
+    <fragment
+        android:id="@+id/taskDetailFragment"
+        android:name="com.example.taskmanagement.ui.tasks.TaskDetailFragment"
+        android:label="Task Detail">
+        <argument
+            android:name="taskId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addGroupFragment"
+        android:name="com.example.taskmanagement.ui.tasks.AddGroupFragment"
+        android:label="Add Group" />
 </navigation>
